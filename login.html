@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIONCLOUD - Login & Sign Up</title>
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Pretendard', 'Noto Sans KR', 'sans-serif'] },
+                    colors: {
+                        primary: {
+                            DEFAULT: '#5e9441',
+                            hover: '#76b054',
+                            bg: '#f4f9f1',
+                            border: '#dbeada'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Pretendard', sans-serif; letter-spacing: -0.02em; }
+        .gnb-link { color: #475569; font-weight: 500; transition: all 0.2s; }
+        .gnb-link:hover { color: #5e9441; }
+
+        /* 통일된 인풋 스타일 */
+        .input-field {
+            width: 100%;
+            padding: 14px 20px;
+            border-radius: 16px;
+            border: 1.5px solid #e2e8f0;
+            outline: none;
+            background: #f8fafc;
+            font-size: 15px;
+            font-family: 'Pretendard', sans-serif;
+            color: #1e293b;
+            transition: all 0.2s;
+            box-sizing: border-box;
+            letter-spacing: -0.02em;
+        }
+        .input-field::placeholder {
+            color: #94a3b8;
+            font-size: 14px;
+        }
+        .input-field:focus {
+            background: #ffffff;
+            border-color: #5e9441;
+            box-shadow: 0 0 0 3px rgba(94, 148, 65, 0.12);
+        }
+        select.input-field {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            padding-right: 44px;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen">
+
+    <nav class="bg-white border-b border-slate-100 sticky top-0 z-50">
+        <div class="max-w-[1400px] mx-auto px-6 py-4 flex items-center justify-between">
+            <a href="index.html" class="flex items-center">
+                <img src="https://www.aioncloud.com/wp-content/uploads/2021/09/cropped-clean_aioncloud_logo.png" alt="AIONCLOUD Logo" class="h-10">
+            </a>
+            <div class="hidden md:flex items-center gap-10">
+                <a href="index.html" class="gnb-link">Home</a>
+                <a href="dashboard_api.html" class="gnb-link">API Test</a>
+                <a href="#" class="gnb-link">Blank 3</a>
+                <a href="#" class="gnb-link">Blank 4</a>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="login.html" class="bg-primary text-white px-6 py-2.5 rounded-full font-bold text-sm hover:bg-primary-hover transition shadow-md">Get Started</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-[460px] mx-auto py-20 px-4">
+        <div class="bg-white rounded-[32px] shadow-2xl overflow-hidden border border-slate-100">
+            <div class="flex border-b border-slate-100">
+                <button onclick="switchTab('login')" id="tab-login"
+                    class="flex-1 py-5 font-bold text-primary border-b-2 border-primary bg-white transition-all text-sm">로그인</button>
+                <button onclick="switchTab('signup')" id="tab-signup"
+                    class="flex-1 py-5 font-bold text-slate-400 bg-slate-50 border-b-2 border-transparent transition-all text-sm hover:text-slate-600">회원가입</button>
+            </div>
+
+            <div class="p-10">
+
+                <!-- 로그인 폼 -->
+                <div id="login-form" class="space-y-5">
+                    <div class="flex flex-col gap-2">
+                        <label class="text-sm font-bold text-slate-700 ml-1">아이디 (ID)</label>
+                        <input type="text" id="login-id" placeholder="ID를 입력하세요" class="input-field">
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <label class="text-sm font-bold text-slate-700 ml-1">비밀번호 (Password)</label>
+                        <input type="password" id="login-pw" placeholder="••••••••" class="input-field">
+                    </div>
+                    <button onclick="handleLogin()"
+                        class="w-full bg-primary text-white py-4 rounded-2xl font-bold text-base hover:bg-primary-hover transition shadow-lg mt-2 active:scale-95 transform">
+                        접속하기
+                    </button>
+                </div>
+
+                <!-- 회원가입 폼 -->
+                <div id="signup-form" class="hidden space-y-4">
+                    <div class="flex flex-col gap-2">
+                        <label class="text-sm font-bold text-slate-700 ml-1">아이디</label>
+                        <input type="text" id="reg-id" placeholder="사용할 아이디 입력" class="input-field">
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="flex flex-col gap-2">
+                            <label class="text-sm font-bold text-slate-700 ml-1">비밀번호</label>
+                            <input type="password" id="reg-pw" placeholder="••••••" class="input-field">
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <label class="text-sm font-bold text-slate-700 ml-1">비번 확인</label>
+                            <input type="password" id="reg-pw-check" placeholder="••••••" class="input-field">
+                        </div>
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <label class="text-sm font-bold text-slate-700 ml-1">이름</label>
+                        <input type="text" id="reg-name" placeholder="홍길동" class="input-field">
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <label class="text-sm font-bold text-slate-700 ml-1">연락처</label>
+                        <input type="text" id="reg-phone" placeholder="숫자만 입력 (하이픈 제외)" class="input-field">
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <label class="text-sm font-bold text-slate-700 ml-1">권한 설정 (테스트용)</label>
+                        <select id="reg-role" class="input-field">
+                            <option value="client">Client</option>
+                            <option value="admin">Admin</option>
+                            <option value="partner">Partner</option>
+                            <option value="user">User</option>
+                        </select>
+                    </div>
+                    <button onclick="handleSignup()"
+                        class="w-full bg-slate-900 text-white py-4 rounded-2xl font-bold text-base hover:bg-slate-800 transition shadow-lg mt-2 active:scale-95 transform">
+                        가입 완료
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = "http://localhost:3000/api";
+
+        function switchTab(type) {
+            const isLogin = type === 'login';
+            document.getElementById('login-form').classList.toggle('hidden', !isLogin);
+            document.getElementById('signup-form').classList.toggle('hidden', isLogin);
+
+            const activeTab = "flex-1 py-5 font-bold text-primary border-b-2 border-primary bg-white transition-all text-sm";
+            const inactiveTab = "flex-1 py-5 font-bold text-slate-400 bg-slate-50 border-b-2 border-transparent transition-all text-sm hover:text-slate-600";
+
+            document.getElementById('tab-login').className = isLogin ? activeTab : inactiveTab;
+            document.getElementById('tab-signup').className = !isLogin ? activeTab : inactiveTab;
+        }
+
+        async function handleSignup() {
+            const data = {
+                username: document.getElementById('reg-id').value,
+                password: document.getElementById('reg-pw').value,
+                pwCheck: document.getElementById('reg-pw-check').value,
+                name: document.getElementById('reg-name').value,
+                phone: document.getElementById('reg-phone').value,
+                role: document.getElementById('reg-role').value
+            };
+            if (!data.username || !data.password) return alert("아이디와 비밀번호를 입력해주세요.");
+            if (data.password !== data.pwCheck) return alert("비밀번호가 일치하지 않습니다.");
+
+            try {
+                const res = await fetch(`${API_BASE}/signup`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                const result = await res.json();
+                alert(result.message);
+                if (res.ok) switchTab('login');
+            } catch (err) { alert("서버 연결 실패"); }
+        }
+
+        async function handleLogin() {
+            const username = document.getElementById('login-id').value;
+            const password = document.getElementById('login-pw').value;
+            if (!username || !password) return alert("로그인 정보를 입력해주세요.");
+
+            try {
+                const res = await fetch(`${API_BASE}/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password })
+                });
+                const data = await res.json();
+
+                if (res.ok) {
+                    localStorage.setItem('accessToken', data.token);
+                    localStorage.setItem('username', username);
+                    localStorage.setItem('userRole', data.role);
+                    window.location.href = "dashboard_api.html";
+                } else {
+                    alert(data.message);
+                }
+            } catch (err) { alert("서버 연결 실패"); }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIONCLOUD Security Lab - Home</title>
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Pretendard', 'Noto Sans KR', 'sans-serif'] },
+                    colors: {
+                        primary: {
+                            DEFAULT: '#5e9441',
+                            hover: '#76b054',
+                            bg: '#f4f9f1'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Pretendard', sans-serif; letter-spacing: -0.02em; }
+        .gnb-link { color: #475569; font-weight: 500; transition: all 0.2s; }
+        .gnb-link:hover { color: #5e9441; }
+        .gnb-link.active { color: #5e9441; font-weight: 700; }
+        
+        /* [핵심] 회색빛 은은한 그라데이션 배경 적용 */
+        .gray-gradient-bg { 
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 50%, #e2e8f0 100%); 
+        }
+    </style>
+</head>
+<body class="gray-gradient-bg text-slate-800 min-h-screen"> <nav class="bg-white/95 backdrop-blur-sm border-b border-slate-100 sticky top-0 z-50">
+        <div class="max-w-[1400px] mx-auto px-6 py-4 flex items-center justify-between">
+            <a href="index.html" class="flex items-center">
+                <img src="https://www.aioncloud.com/wp-content/uploads/2021/09/cropped-clean_aioncloud_logo.png" alt="AIONCLOUD Logo" class="h-10">
+            </a>
+
+            <div class="hidden md:flex items-center gap-10">
+                <a href="index.html" class="gnb-link active">Home</a>
+                <a href="dashboard_api.html" class="gnb-link">API Test</a>
+                <a href="#" class="gnb-link">Blank 3</a>
+                <a href="#" class="gnb-link">Blank 4</a>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <a href="login.html" class="text-slate-600 font-semibold text-sm hover:text-primary transition">Log in</a>
+                <a href="login.html" class="bg-primary text-white px-6 py-2.5 rounded-full font-bold text-sm hover:bg-primary-hover transition shadow-lg transform hover:scale-105">Get Started</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-[1400px] mx-auto px-6 py-28 text-center"> <div class="inline-block px-4 py-1.5 mb-8 text-sm font-bold text-primary bg-primary-bg rounded-full border border-primary/20 shadow-inner">
+            Security Testing Environment
+        </div>
+        <h1 class="text-5xl md:text-6xl font-black text-slate-950 leading-tight mb-10 tracking-tighter"> Next-Generation <br/>
+            <span class="text-primary">WAAP Security Lab</span>
+        </h1>
+        <p class="text-lg md:text-xl text-slate-600 max-w-2xl mx-auto mb-16 leading-relaxed"> BOLA, IDOR 및 다양한 API 취약점을 실제 환경에서 테스트하고 <br/>
+            AIONCLOUD WAAP의 강력한 방어 성능을 직접 검증해 보세요.
+        </p>
+        <div class="flex flex-wrap justify-center gap-5"> <a href="dashboard_api.html" class="bg-primary text-white px-10 py-4 rounded-xl font-bold text-lg hover:bg-primary-hover transition shadow-2xl transform hover:scale-105 hover:-translate-y-1"> Start API Testing
+            </a>
+            <a href="#" class="bg-white border border-slate-200 text-slate-600 px-10 py-4 rounded-xl font-bold text-lg hover:bg-slate-100 transition shadow hover:border-slate-300"> Documentation
+            </a>
+        </div>
+    </main>
+
+    <section class="bg-white/80 border-t border-slate-100 py-24"> <div class="max-w-[1200px] mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-10"> <div class="bg-white p-9 rounded-2xl shadow-lg border border-slate-100 transform hover:scale-105 hover:-translate-y-2 transition-all duration-300"> <div class="w-14 h-14 bg-primary-bg flex items-center justify-center rounded-2xl mb-8 text-3xl border border-primary/10">🛡️</div> <h3 class="text-2xl font-bold text-slate-900 mb-4">API Protection</h3> <p class="text-slate-600 text-base leading-relaxed">JWT 기반 인증 체계와 BOLA 취약점을 재현하여 실무와 동일한 보안 환경을 제공합니다.</p> </div>
+            <div class="bg-white p-9 rounded-2xl shadow-lg border border-slate-100 transform hover:scale-105 hover:-translate-y-2 transition-all duration-300">
+                <div class="w-14 h-14 bg-primary-bg flex items-center justify-center rounded-2xl mb-8 text-3xl border border-primary/10">🔍</div>
+                <h3 class="text-2xl font-bold text-slate-900 mb-4">BOLA Testing</h3>
+                <p class="text-slate-600 text-base leading-relaxed">비인가 리소스 접근 테스트를 통해 취약한 API 서버가 어떻게 데이터를 노출하는지 확인합니다.</p>
+            </div>
+            <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 transform hover:scale-105 hover:-translate-y-2 transition-all duration-300">
+                <div class="w-14 h-14 bg-primary-bg flex items-center justify-center rounded-2xl mb-8 text-3xl border border-primary/10">🚀</div>
+                <h3 class="text-2xl font-bold text-slate-900 mb-4">Fast Setup</h3>
+                <p class="text-slate-600 text-base leading-relaxed">Node.js 기반의 가벼운 백엔드로 수 초 만에 나만의 보안 실험실을 구축할 수 있습니다.</p>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>

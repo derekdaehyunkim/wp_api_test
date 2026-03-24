@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIONCLOUD - API Test</title>
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Pretendard', 'Noto Sans KR', 'sans-serif'] },
+                    colors: {
+                        primary: {
+                            DEFAULT: '#5e9441',
+                            hover: '#76b054',
+                            bg: '#f4f9f1',
+                            border: '#dbeada'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Pretendard', sans-serif; letter-spacing: -0.02em; }
+        .gnb-link { color: #475569; font-weight: 500; transition: all 0.2s; }
+        .gnb-link:hover { color: #5e9441; }
+        .gnb-link.active { color: #5e9441; font-weight: 700; border-bottom: 2px solid #5e9441; }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen">
+
+    <nav class="bg-white border-b border-slate-100 sticky top-0 z-50">
+        <div class="max-w-[1400px] mx-auto px-6 py-4 flex items-center justify-between">
+            <a href="index.html" class="flex items-center">
+                <img src="https://www.aioncloud.com/wp-content/uploads/2021/09/cropped-clean_aioncloud_logo.png" alt="AIONCLOUD Logo" class="h-10">
+            </a>
+            <div class="hidden md:flex items-center gap-10">
+                <a href="index.html" class="gnb-link">Home</a>
+                <a href="dashboard_api.html" class="gnb-link active">API Test</a>
+                <a href="#" class="gnb-link">Blank 3</a>
+                <a href="#" class="gnb-link">Blank 4</a>
+            </div>
+            <div class="flex items-center gap-4">
+                <span id="user-info" class="text-xs font-bold text-slate-400 mr-2 uppercase"></span>
+                <button onclick="handleLogout()" class="border border-red-200 text-red-500 px-5 py-2 rounded-full font-bold text-xs hover:bg-red-50 transition">Log out</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-[1000px] mx-auto py-16 px-6">
+        <div class="bg-white rounded-3xl shadow-xl p-10 border border-slate-100">
+            <h2 class="text-2xl font-black text-slate-800 mb-6">🔍 API BOLA / IDOR Lab</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+                <div class="bg-primary-bg p-6 rounded-2xl border border-primary-border">
+                    <p class="text-xs text-primary font-bold uppercase mb-1">Authenticated As</p>
+                    <p id="display-id" class="text-xl font-bold text-slate-800">-</p>
+                </div>
+                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200">
+                    <p class="text-xs text-slate-400 font-bold uppercase mb-1">Assigned Role</p>
+                    <p id="display-role" class="text-xl font-bold text-slate-800 uppercase">-</p>
+                </div>
+            </div>
+
+            <div class="space-y-6">
+                <div class="p-8 border-2 border-dashed border-slate-200 rounded-2xl bg-slate-50">
+                    <h3 class="font-bold text-slate-800 text-lg mb-2">BOLA Vulnerability Test</h3>
+                    <p class="text-sm text-slate-400 mb-6">URL 경로의 User ID를 변경하여 서버가 권한을 올바르게 검증하는지 테스트합니다.</p>
+                    
+                    <div class="flex gap-3">
+                        <div class="flex-none">
+                            <label class="block text-[10px] font-bold text-slate-400 mb-1 ml-1">TARGET ID</label>
+                            <input type="number" id="target-id" value="1" class="w-24 px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-primary outline-none font-bold text-xl">
+                        </div>
+                        <div class="flex-grow flex flex-col justify-end">
+                            <button onclick="fetchUserData()" class="w-full bg-red-500 text-white py-3.5 rounded-xl font-bold hover:bg-red-600 transition shadow-lg">
+                                Send Request (GET /api/users/:id)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="result-box" class="hidden animate-in fade-in duration-500">
+                    <div class="bg-slate-900 rounded-2xl p-6 shadow-2xl">
+                        <div class="flex items-center justify-between mb-4 border-b border-slate-800 pb-3">
+                            <span class="text-xs font-bold text-slate-500 font-mono uppercase tracking-widest">Server Response</span>
+                            <div class="flex gap-1.5">
+                                <div class="w-2 h-2 rounded-full bg-red-500"></div>
+                                <div class="w-2 h-2 rounded-full bg-amber-500"></div>
+                                <div class="w-2 h-2 rounded-full bg-emerald-500"></div>
+                            </div>
+                        </div>
+                        <pre id="json-result" class="text-emerald-400 font-mono text-xs whitespace-pre-wrap leading-relaxed break-all"></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // 1. 세션 체크: 토큰 없으면 로그인으로 이동
+        const token = localStorage.getItem('accessToken');
+        if (!token) {
+            alert("인증 세션이 만료되었습니다. 다시 로그인해주세요.");
+            window.location.href = "login.html";
+        }
+
+        // 2. 사용자 정보 화면에 바인딩
+        document.getElementById('display-id').innerText = localStorage.getItem('username');
+        document.getElementById('display-role').innerText = localStorage.getItem('userRole');
+        document.getElementById('user-info').innerText = `${localStorage.getItem('username')} (${localStorage.getItem('userRole')})`;
+
+        // 3. API 호출 함수
+        async function fetchUserData() {
+            const id = document.getElementById('target-id').value;
+            const resBox = document.getElementById('result-box');
+            const resPre = document.getElementById('json-result');
+
+            resBox.classList.remove('hidden');
+            resPre.innerText = "// 데이터 요청 중...";
+
+            try {
+                const res = await fetch(`http://localhost:3000/api/users/${id}`, {
+                    method: 'GET',
+                    headers: { 
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+                const data = await res.json();
+                resPre.innerText = JSON.stringify(data, null, 4); // 4칸 들여쓰기로 이쁘게 출력
+            } catch (err) {
+                resPre.innerText = "// 서버 연결 실패: " + err.message;
+            }
+        }
+
+        // 4. 로그아웃 함수
+        function handleLogout() {
+            if(confirm("로그아웃 하시겠습니까?")) {
+                localStorage.clear();
+                window.location.href = "index.html";
+            }
+        }
+    </script>
+</body>
+</html>
